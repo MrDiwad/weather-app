@@ -1,8 +1,6 @@
 import requests
 import json
 
-#add saving forecast to file
-
 while True:
     print("=== Forecast App ===")
     city = input("Enter city name (or 'exit' to quit): ").lower()
@@ -35,6 +33,16 @@ while True:
             print(f"Wind {data['current_condition'][0]['windspeedKmph']} km/h")
             print(f"Pressure {data['current_condition'][0]['pressure']} hPa")
             print("======")
+            chooice=input("Do you want to save it to file?(yes/no) ")
+            if chooice.lower()=="yes":
+                with open("forecast.txt","a") as file:
+                    file.write(f"=== {city} ===\n")
+                    file.write(f"Temp {data['current_condition'][0]['temp_C']} C\n")
+                    file.write(f"Feels like {data['current_condition'][0]['FeelsLikeC']} C\n")
+                    file.write(f"Description {data['current_condition'][0]['weatherDesc'][0]['value']}\n")
+                    file.write(f"Wind {data['current_condition'][0]['windspeedKmph']} km/h\n")
+                    file.write(f"Pressure {data['current_condition'][0]['pressure']} hPa\n")
+                    file.write("======\n")
         elif answer==2:
             print(f"=== {city} ===")
             print("Forecast for 3 days")
@@ -49,8 +57,24 @@ while True:
                 print(f"\n{data_str}")
                 print(f"  Max: {temp_max}°C | Min: {temp_min}°C")
                 print(f"  {opis}")
+            
+            chooice=input("Do you want to save it to file?(yes/no) ")
 
-        
+            if chooice.lower()=="yes":
+                with open("forecast.txt","a") as file:
+                    file.write(f"=== {city} ===\n")
+                    file.write("Forecast for 3 days\n")
+                    file.write("======\n")
+
+                    for dzien in data['weather'][:3]:
+                        data_str = dzien['date']
+                        temp_max = dzien['maxtempC']
+                        temp_min = dzien['mintempC']
+                        opis = dzien['hourly'][4]['weatherDesc'][0]['value']
+
+                        file.write(f"\n{data_str}\n")
+                        file.write(f"  Max: {temp_max}°C | Min: {temp_min}°C\n")
+                        file.write(f"  {opis}\n")
 
     except requests.exceptions.ConnectionError:
         print("Brak połączenia z internetem!")

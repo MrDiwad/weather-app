@@ -1,0 +1,44 @@
+=== warsaw ===
+Temp 7 C
+Feels like 7 C
+Description Light rain, mist
+Wind 5 km/h
+Pressure 1015 hPa
+======
+=== warsaw ===
+Temp 7 C
+Feels like 7 C
+Description Light rain, mist
+Wind 5 km/h
+Pressure 1015 hPa
+======
+=== kutno ===
+Forecast for 3 days
+======
+
+2025-11-11
+  Max: 10°C | Min: 6°C
+  Overcast 
+
+2025-11-12
+  Max: 10°C | Min: 6°C
+  Cloudy 
+
+2025-11-13
+  Max: 11°C | Min: 6°C
+  Overcast 
+=== kotliny ===
+Forecast for 3 days
+======
+
+2025-11-11
+  Max: 11°C | Min: 7°C
+  Patchy rain nearby
+
+2025-11-12
+  Max: 11°C | Min: 6°C
+  Sunny
+
+2025-11-13
+  Max: 12°C | Min: 6°C
+  Overcast 
